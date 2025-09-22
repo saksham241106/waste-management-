@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Waste - AI Waste Segregation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-earth-americas logo-icon"></i>
+                <h1>HAPPY WASTE</h1>
+            </div>
+            <div class="user-info">
+                <div class="score-display">
+                    <i class="fas fa-coins"></i>
+                    <span id="user-score">350</span> points
+                </div>
+                <button class="nav-btn">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </button>
+            </div>
+        </header>
+        
+        <nav>
+            <button class="nav-btn active" onclick="showSection('scanner')">
+                <i class="fas fa-keyboard"></i>
+                Waste Input
+            </button>
+            <button class="nav-btn" onclick="showSection('rewards')">
+                <i class="fas fa-gift"></i>
+                Rewards
+            </button>
+            <button class="nav-btn" onclick="showSection('chatbot')">
+                <i class="fas fa-comment-dots"></i>
+                EcoBot
+            </button>
+            <button class="nav-btn" onclick="showSection('complaint')">
+                <i class="fas fa-exclamation-circle"></i>
+                Complaints
+            </button>
+        </nav>
+        
+        <div class="main-content">
+            <div class="scanner-section">
+                <h2 class="scanner-title">
+                    <i class="fas fa-keyboard"></i>
+                    Waste Identification
+                </h2>
+                <div class="scanner-container">
+                    <i class="fas fa-trash-alt scanner-placeholder"></i>
+                    <input type="text" class="waste-input" id="waste-input" placeholder="Enter the waste item (e.g., banana peel, plastic bottle, battery)">
+                    <p class="waste-examples">Examples: apple core, steel can, paper, glass bottle, medicine, etc.</p>
+                </div>
+                <button class="scan-btn" onclick="identifyWaste()">
+                    <i class="fas fa-search"></i>
+                    Identify Waste Type
+                </button>
+            </div>
+            
+            <div class="result-section">
+                <h2 class="result-title">Segregation Result</h2>
+                <div class="bin-display">
+                    <div class="bin" id="green-bin">
+                        <i class="fas fa-trash-alt bin-icon bin-green"></i>
+                        <span class="bin-name">Green Bin</span>
+                        <span>Decomposable</span>
+                    </div>
+                    <div class="bin" id="blue-bin">
+                        <i class="fas fa-trash-alt bin-icon bin-blue"></i>
+                        <span class="bin-name">Blue Bin</span>
+                        <span>Recyclable</span>
+                    </div>
+                    <div class="bin" id="purple-bin">
+                        <i class="fas fa-trash-alt bin-icon bin-purple"></i>
+                        <span class="bin-name">Purple Bin</span>
+                        <span>Reusable</span>
+                    </div>
+                    <div class="bin" id="red-bin">
+                        <i class="fas fa-trash-alt bin-icon bin-red"></i>
+                        <span class="bin-name">Red Bin</span>
+                        <span>Hazardous</span>
+                    </div>
+                </div>
+                <div class="result-text" id="result-text">
+                    Enter a waste item to see where it belongs
+                </div>
+                <div class="score-earned" id="score-earned">
+                    <i class="fas fa-trophy"></i>
+                    You earned <span id="points">10</span> points!
+                </div>
+            </div>
+            
+            <div class="rewards-section" id="rewards-section" style="display: none;">
+                <h2 class="rewards-title">Earned Rewards</h2>
+                <div class="rewards-grid">
+                    <div class="reward-card">
+                        <i class="fas fa-bus reward-icon"></i>
+                        <h3 class="reward-title">Public Transport</h3>
+                        <p class="reward-desc">20% discount on next bus ride</p>
+                        <p class="reward-points">100 points</p>
+                    </div>
+                    <div class="reward-card">
+                        <i class="fas fa-coffee reward-icon"></i>
+                        <h3 class="reward-title">Coffee Shop</h3>
+                        <p class="reward-desc">Free coffee at participating shops</p>
+                        <p class="reward-points">200 points</p>
+                    </div>
+                    <div class="reward-card">
+                        <i class="fas fa-shopping-bag reward-icon"></i>
+                        <h3 class="reward-title">Grocery Store</h3>
+                        <p class="reward-desc">5% off on eco-friendly products</p>
+                        <p class="reward-points">150 points</p>
+                    </div>
+                    <div class="reward-card">
+                        <i class="fas fa-film reward-icon"></i>
+                        <h3 class="reward-title">Cinema</h3>
+                        <p class="reward-desc">Buy one get one free movie ticket</p>
+                        <p class="reward-points">300 points</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-section" id="chatbot-section" style="display: none;">
+                <h2 class="chatbot-title">EcoBot Assistant</h2>
+                <div class="chat-container" id="chat-container">
+                    <div class="message bot-message">
+                        Hello! I'm EcoBot, your waste management assistant. How can I help you today?
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Ask me about waste segregation...">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="complaint-section" id="complaint-section" style="display: none;">
+                <h2 class="complaint-title">File a Complaint</h2>
+                <form class="complaint-form">
+                    <div class="form-group">
+                        <label for="complaint-type">Complaint Type</label>
+                        <select id="complaint-type">
+                            <option>Full Bins</option>
+                            <option>Improper Waste Disposal</option>
+                            <option>Missing Bins</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter location">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" placeholder="Please describe the issue in detail"></textarea>
+                    </div>
+                    <button type="button" class="submit-btn" onclick="submitComplaint()">
+                        Submit Complaint
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 HAPPY WASTE - AI Powered Waste Segregation System | Making our planet greener one scan at a time</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
